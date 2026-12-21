@@ -7,6 +7,7 @@ use App\Classes\Extension\Server;
 use App\Models\Service;
 use Exception;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
@@ -58,15 +59,33 @@ class Pterodactyl extends Server
 
     public function request($url, $method = 'get', $data = []): array
     {
-        // Trim any leading slashes from the base url and add the path URL to it
-        $req_url = rtrim($this->config('host'), '/') . $url;
+        $host = rtrim((string) $this->config('host'), '/');
+        if ($host === '' || empty($this->config('api_key'))) {
+            throw new Exception('Pterodactyl host URL or API key is not configured.');
+        }
+
+        $req_url = $host . $url;
+        $method = strtolower($method);
+
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $this->config('api_key'),
             'Accept' => 'application/json',
-        ])->$method($req_url, $data);
+        ])
+            ->connectTimeout(10)
+            ->timeout(30)
+            ->$method($req_url, $data);
 
         if (!$response->successful()) {
-            throw new Exception($response->json()['errors'][0]['detail']);
+            $json = $response->json();
+            $detail = is_array($json) ? ($json['errors'][0]['detail'] ?? null) : null;
+            $message = $detail ?: ('Pterodactyl API error (HTTP ' . $response->status() . '): ' . Str::limit($response->body(), 200));
+            Log::error('Pterodactyl API request failed', [
+                'url' => $url,
+                'method' => $method,
+                'status' => $response->status(),
+                'error' => $message,
+            ]);
+            throw new Exception($message);
         }
 
         return $response->json() ?? [];
@@ -151,6 +170,20 @@ class Pterodactyl extends Server
                 'type' => 'select',
                 'options' => $eggList,
                 'required' => true,
+            ],
+            [
+                'name' => 'servername',
+                'label' => 'Server Name',
+                'type' => 'text',
+                'description' => 'Optional default server name (defaults to Product Name #ServiceID)',
+                'required' => false,
+            ],
+            [
+                'name' => 'startup',
+                'label' => 'Startup Command',
+                'type' => 'text',
+                'description' => 'Optional startup command override (leave empty to use the Egg default)',
+                'required' => false,
             ],
             [
                 'name' => 'memory',
@@ -332,11 +365,11 @@ class Pterodactyl extends Server
 
         $serverCreationData = [
             'external_id' => (string) $service->id,
-            'name' => isset($settings['servername']) ? $settings['servername'] : $service->product->name . ' #' . $service->id,
+            'name' => !empty($settings['servername']) ? $settings['servername'] : $service->product->name . ' #' . $service->id,
             'user' => (int) $user,
             'egg' => $settings['egg_id'],
-            'docker_image' => isset($settings['docker_image']) ? $settings['docker_image'] : $eggData['attributes']['docker_image'],
-            'startup' => $eggData['attributes']['startup'],
+            'docker_image' => !empty($settings['docker_image']) ? $settings['docker_image'] : $eggData['attributes']['docker_image'],
+            'startup' => !empty($settings['startup']) ? $settings['startup'] : $eggData['attributes']['startup'],
             'environment' => $deploymentData['environment'],
             'skip_scripts' => $settings['skip_scripts'] ?? false,
             'oom_disabled' => !($settings['oom_killer'] ?? false),
@@ -366,10 +399,26 @@ class Pterodactyl extends Server
         }
 
         $server = $this->request('/api/application/servers', 'post', $serverCreationData);
+        $serverId = $server['attributes']['id'];
+        $identifier = $server['attributes']['identifier'];
+        $panelLink = rtrim($this->config('host'), '/') . '/server/' . $identifier;
+
+        // Persist Pterodactyl server metadata on the service
+        $service->properties()->updateOrCreate(['key' => 'pterodactyl_server_id'], ['value' => (string) $serverId]);
+        $service->properties()->updateOrCreate(['key' => 'pterodactyl_server_identifier'], ['value' => (string) $identifier]);
+        $service->properties()->updateOrCreate(['key' => 'pterodactyl_server_url'], ['value' => $panelLink]);
+
+        Log::info('Pterodactyl server provisioned', [
+            'service_id' => $service->id,
+            'user_id' => $service->user_id,
+            'pterodactyl_server_id' => $serverId,
+            'identifier' => $identifier,
+        ]);
 
         return [
-            'server' => $server['attributes']['id'],
-            'link' => $this->config('host') . '/server/' . $server['attributes']['identifier'],
+            'server' => $serverId,
+            'identifier' => $identifier,
+            'link' => $panelLink,
         ];
     }
 
@@ -603,6 +652,11 @@ class Pterodactyl extends Server
 
         $this->request('/api/application/servers/' . $server . '/suspend', 'post');
 
+        Log::info('Pterodactyl server suspended', [
+            'service_id' => $service->id,
+            'pterodactyl_server_id' => $server,
+        ]);
+
         return true;
     }
 
@@ -612,6 +666,11 @@ class Pterodactyl extends Server
 
         $this->request('/api/application/servers/' . $server . '/unsuspend', 'post');
 
+        Log::info('Pterodactyl server unsuspended', [
+            'service_id' => $service->id,
+            'pterodactyl_server_id' => $server,
+        ]);
+
         return true;
     }
 
@@ -620,6 +679,11 @@ class Pterodactyl extends Server
         $server = $this->getServer($service->id);
 
         $this->request('/api/application/servers/' . $server, 'delete');
+
+        Log::info('Pterodactyl server terminated', [
+            'service_id' => $service->id,
+            'pterodactyl_server_id' => $server,
+        ]);
 
         return true;
     }
@@ -676,13 +740,61 @@ class Pterodactyl extends Server
 
     public function getActions(Service $service)
     {
-        $server = $this->getServer($service->id, raw: true);
+        $response = $this->request('/api/application/servers/external/' . $service->id, 'get', ['include' => 'allocations,node']);
+        $attr = $response['attributes'] ?? null;
+        if (!$attr) {
+            throw new Exception('Server not found');
+        }
+
+        $limits = $attr['limits'] ?? [];
+        $features = $attr['feature_limits'] ?? [];
+        $nodeName = $attr['relationships']['node']['attributes']['name'] ?? ('Node #' . ($attr['node'] ?? '?'));
+
+        $allocations = collect($attr['relationships']['allocations']['data'] ?? []);
+        $primaryAlloc = $allocations->firstWhere('attributes.id', $attr['allocation']) ?? $allocations->first();
+        $connection = $primaryAlloc
+            ? (($primaryAlloc['attributes']['alias'] ?: $primaryAlloc['attributes']['ip']) . ':' . $primaryAlloc['attributes']['port'])
+            : 'Pending';
+
+        $status = !empty($attr['suspended']) ? 'Suspended' : (!empty($attr['status']) ? ucfirst((string) $attr['status']) : 'Active');
 
         return [
             [
+                'type' => 'text',
+                'label' => 'Server Identifier',
+                'text' => $attr['identifier'],
+            ],
+            [
+                'type' => 'text',
+                'label' => 'Server Status',
+                'text' => $status,
+            ],
+            [
+                'type' => 'text',
+                'label' => 'Node',
+                'text' => $nodeName,
+            ],
+            [
+                'type' => 'text',
+                'label' => 'Connection Address',
+                'text' => $connection,
+            ],
+            [
+                'type' => 'text',
+                'label' => 'Assigned Resources',
+                'text' => sprintf(
+                    '%s MiB RAM · %s MiB Disk · %s%% CPU · %s Databases · %s Backups',
+                    $limits['memory'] ?? 0,
+                    $limits['disk'] ?? 0,
+                    $limits['cpu'] ?? 0,
+                    $features['databases'] ?? 0,
+                    $features['backups'] ?? 0
+                ),
+            ],
+            [
                 'type' => 'button',
-                'label' => 'Go to server',
-                'url' => $this->config('host') . '/server/' . $server['attributes']['identifier'],
+                'label' => 'Open Pterodactyl Console',
+                'url' => rtrim($this->config('host'), '/') . '/server/' . $attr['identifier'],
             ],
         ];
     }
