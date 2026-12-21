@@ -74,9 +74,21 @@
 
     <main class="flex-1">
       <!-- 1. Hero Section -->
-      <section id="home" class="relative pt-section-md pb-section-sm px-page-margin hero-radial overflow-hidden">
-        <div class="max-w-5xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
-          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface">
+      <section id="home" class="relative min-h-[640px] flex items-center justify-center py-section-lg px-page-margin overflow-hidden">
+        <!-- Glowdots Live Background -->
+        <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          <iframe
+            src="https://glowdots.kharsan.com/"
+            title="OBSIDRA Particle Background"
+            class="w-full h-full border-0 scale-105 opacity-75 pointer-events-none"
+            loading="eager"
+          ></iframe>
+          <div class="absolute inset-0 hero-radial pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/55 via-dark-surface/35 to-dark-surface pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container-low/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface">
             <span class="w-2 h-2 rounded-full bg-success status-dot-pulse" aria-hidden="true"></span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">14 Global Regions · 99.99% Uptime SLA</span>
           </span>
@@ -95,32 +107,10 @@
               <span class="obsidra-arrow material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
             </a>
 
-            <a href="#pricing" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="obsidra-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline hover:border-electric-purple hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple">
+            <a href="#pricing" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="obsidra-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-dark-secondary-container/90 backdrop-blur-md text-dark-on-secondary-container border border-dark-outline hover:border-electric-purple hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Plans</span>
               <span class="obsidra-arrow material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
             </a>
-          </div>
-        </div>
-
-        <!-- Hero Visual: Global Particle Globe & Node Badges -->
-        <div class="max-w-6xl mx-auto mt-section-sm relative rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
-          <img src="/obsidra-assets/hero_globe.jpg" alt="Global OBSIDRA cloud network globe with violet orbital routing arcs" class="w-full h-[320px] md:h-[420px] object-cover object-center">
-          <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent pointer-events-none"></div>
-
-          <!-- Floating Region Latency Chips -->
-          <div class="absolute bottom-gutter-lg left-gutter-lg right-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface/90 border border-dark-outline-variant">
-              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface tabular-nums">Frankfurt · 12 ms</span>
-            </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface/90 border border-dark-outline-variant">
-              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface tabular-nums">Singapore · 18 ms</span>
-            </div>
-            <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface/90 border border-dark-outline-variant">
-              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface tabular-nums">New York · 24 ms</span>
-            </div>
           </div>
         </div>
       </section>
