@@ -75,16 +75,11 @@
     <main class="flex-1">
       <!-- 1. Hero Section -->
       <section id="home" class="relative min-h-[640px] flex items-center justify-center py-section-lg px-page-margin overflow-hidden">
-        <!-- Glowdots Live Background -->
-        <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-          <iframe
-            src="https://glowdots.kharsan.com/"
-            title="OBSIDRA Particle Background"
-            class="w-full h-full border-0 scale-105 opacity-75 pointer-events-none"
-            loading="eager"
-          ></iframe>
+        <!-- 3D Glowing Particle Sphere Background -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <canvas id="obsidra-hero-sphere" class="w-full h-full block pointer-events-none"></canvas>
           <div class="absolute inset-0 hero-radial pointer-events-none"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/55 via-dark-surface/35 to-dark-surface pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/35 via-transparent to-dark-surface pointer-events-none"></div>
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center gap-gutter-lg">

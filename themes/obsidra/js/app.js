@@ -1,6 +1,7 @@
 import { Livewire, Alpine } from '../../../vendor/livewire/livewire/dist/livewire.esm';
 import anchor from '@alpinejs/anchor'
 import { Passkeys } from '@laravel/passkeys'
+import { initHeroSphere } from './hero-sphere'
 
 document.addEventListener('livewire:init', () => {
     Livewire.hook('request', ({ fail }) => {
@@ -197,3 +198,6 @@ if ('serviceWorker' in navigator) {
 
 
 Livewire.start()
+
+document.addEventListener('DOMContentLoaded', initHeroSphere)
+document.addEventListener('livewire:navigated', initHeroSphere)
