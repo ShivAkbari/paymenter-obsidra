@@ -112,7 +112,7 @@
 
         <!-- Hero Visual: Global Particle Globe & Node Badges -->
         <div class="max-w-6xl mx-auto mt-section-sm relative rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGHxLcJaVOltapzjql_oYYE6532isYD3DZbbF3OiBlObYTZszXLwtvxp9mDsf-4kVH9qllybeoXa1vqR_d353smdl32JPA8IUm6BiIe6NbUIreTFDNbjnuEtk8_i0zDxxVWAE2A-frzyqQCRAxJQlD5mgs00XXj-MfCbOJ8SJkBoE4TS9GonexTiB68nXRfY6YiXbBj5twEQCFLe8a-cF5uNDrVBmF0Cy_9pf4FttM8CTz" alt="Global OBSIDRA cloud network globe with violet orbital routing arcs" class="w-full h-[320px] md:h-[420px] object-cover object-center">
+          <img src="/obsidra-assets/hero_globe.jpg" alt="Global OBSIDRA cloud network globe with violet orbital routing arcs" class="w-full h-[320px] md:h-[420px] object-cover object-center">
           <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent pointer-events-none"></div>
 
           <!-- Floating Region Latency Chips -->
@@ -214,14 +214,14 @@
               </div>
             </div>
             <div class="lg:col-span-6 rounded-md overflow-hidden border border-dark-outline-variant">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyIN0pWrE-9Mx7gXd36bf5rap2RHm87Uugetk23BYSxQjZSCPsN6KPpZD6w1wbWBqppxZG2BmgMhLtD0lYMBSk1F0VZJ2PjQ253RkN8V31cCv2nlR4xMerczx7eJfvjK1_SiuHhko6U4Mb4uaTMHHaJcfudZ-svV-lMLVr1nwq-YrixAOY8s94F1E7MLmLh-5NT-lMTaV8050yeoycQBHNRbvW3J37Q65R8UCjbM1rvRK3Ae4mksFfXFTxN-c" alt="Obsidian server racks with subtle deep violet lighting" class="w-full h-[280px] md:h-[340px] object-cover">
+              <img src="/obsidra-assets/service_cloud_racks.jpg" alt="Obsidian server racks with subtle deep violet lighting" class="w-full h-[280px] md:h-[340px] object-cover">
             </div>
           </article>
 
           <!-- Featured Alternating Showcase 02: VPS Hosting -->
           <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center p-gutter-lg md:p-gutter-xl rounded-xl bg-dark-surface-container-low border border-dark-outline-variant">
             <div class="lg:col-span-6 order-2 lg:order-1 rounded-md overflow-hidden border border-dark-outline-variant">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFlW4TObKDGa96pv1XWA_KkjoQtD83NsD_Zwkfbv24rSDyNx9v0idgSR648uQvHsJhTWK46dSfC76ig25hWtPCQYsIasvxahY44mMxXdWFieStPMjEJL__qgO0HGhvh2WFlu6FbT_v8V2AMdcRQpx7HUPyDxYsJUdvVN2ywme_YPj_LiVofiN8rJKlfvUgB0l-ZzJ0xzde6ovChrlqwWoHd8KvTmjy_E5aXrkUzw7r1576uyaDK1HiXOoH" alt="High-density NVMe server blades and fiber optic transceivers" class="w-full h-[280px] md:h-[340px] object-cover">
+              <img src="/obsidra-assets/service_vps_blades.jpg" alt="High-density NVMe server blades and fiber optic transceivers" class="w-full h-[280px] md:h-[340px] object-cover">
             </div>
             <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-md">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">02 · VPS HOSTING</span>
@@ -423,7 +423,7 @@
 
           <!-- Large Cinematic Data Center Visual -->
           <div class="relative rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnDrb_k0ulX5HzOy2ao3NXpDfK31rC5VnfIZF9tdUODX0oiFk_INwBudlLFTVXo2sfIvJ0T4gsvyu1Dmy4T5zwAKLL8ZXUQqbb-l5cmwpIKb1YbsKelIKbILN0OpesyPnjxc_FlMInza2VvZ3d8ewVTT0x5OQszyvYV6COcIcMwqxK-utkOyZV_H3nR40yE34Rfi4f1EXI871y8EsqXjRo2cxc_cztdnzOHybn1hJpfgD7wPdKl8056jk" alt="Cinematic Tier-4 data center corridor with obsidian server cabinets and violet lighting" class="w-full h-[320px] md:h-[480px] object-cover">
+            <img src="/obsidra-assets/infra_datacenter.jpg" alt="Cinematic Tier-4 data center corridor with obsidian server cabinets and violet lighting" class="w-full h-[320px] md:h-[480px] object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/20 to-transparent pointer-events-none"></div>
           </div>
 
@@ -497,110 +497,67 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <!-- Starter Plan -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-xl bg-dark-surface-container-low border border-dark-outline-variant">
-              <div class="flex flex-col gap-gutter-lg">
-                <header class="flex flex-col gap-gutter-xs">
-                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Starter</h3>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">For personal projects, portfolios, and early-stage apps.</p>
-                </header>
-                <div class="flex items-baseline gap-2">
-                  <span class="price-val font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums" data-monthly="$12" data-annual="$9" data-design-text-token="display-md">$12</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">/ month</span>
-                </div>
-                <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">2 vCPU Cores · 4 GB ECC RAM</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">60 GB Gen5 NVMe Storage</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">2 TB Bandwidth · Free SSL</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Standard DDoS Mitigation</span></li>
-                </ul>
-              </div>
-              <footer>
-                <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-electric-purple transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Deploy Starter</span>
-                </a>
-              </footer>
-            </article>
+          @php
+            $dynamicProducts = $categories->flatMap(function ($category) {
+                return $category->products->where('hidden', false)->map(function ($product) use ($category) {
+                    $product->setRelation('category', $category);
+                    return $product;
+                });
+            });
+          @endphp
 
-            <!-- Pro Plan (Highlighted) -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-xl bg-dark-surface-container border border-electric-purple">
+          @if ($dynamicProducts->isNotEmpty())
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach ($dynamicProducts as $idx => $product)
+            @php
+              $monthlyPlan = $product->plans->firstWhere('billing_unit', 'month') ?? $product->plans->first();
+              $annualPlan = $product->plans->firstWhere('billing_unit', 'year') ?? $monthlyPlan;
+              $monthlyPrice = $monthlyPlan ? (string) $monthlyPlan->price() : (string) $product->price();
+              $annualPrice = $annualPlan ? (string) $annualPlan->price() : $monthlyPrice;
+              $monthlyUnit = $monthlyPlan && $monthlyPlan->type === 'recurring' ? '/ ' . $monthlyPlan->billing_unit : ($monthlyPlan && $monthlyPlan->type === 'free' ? 'Free' : 'One-time');
+              $annualUnit = $annualPlan && $annualPlan->type === 'recurring' ? '/ ' . $annualPlan->billing_unit : $monthlyUnit;
+              $isFeatured = $idx === 1;
+              $productUrl = theme('direct_checkout', false)
+                  ? route('products.checkout', ['category' => $product->category->slug, 'product' => $product->slug])
+                  : route('products.show', ['category' => $product->category->slug, 'product' => $product->slug]);
+            @endphp
+            <article class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-xl {{ $isFeatured ? 'bg-dark-surface-container border border-electric-purple' : 'bg-dark-surface-container-low border border-dark-outline-variant' }}">
               <div class="flex flex-col gap-gutter-lg">
                 <header class="flex flex-col gap-gutter-xs">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Pro</h3>
-                    <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant">
-                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Most Popular</span>
+                    <h3 class="font-headline text-headline-md text-dark-on-surface">{{ $product->name }}</h3>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant">
+                      <span class="font-label text-label-sm">{{ $product->category->name }}</span>
                     </span>
                   </div>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">For production SaaS applications, agencies, and high-traffic sites.</p>
-                </header>
-                <div class="flex items-baseline gap-2">
-                  <span class="price-val font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums" data-monthly="$34" data-annual="$27" data-design-text-token="display-md">$34</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">/ month</span>
-                </div>
-                <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
-                  <li class="flex items-center gap-2.5 text-dark-on-surface"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">4 Dedicated vCPU · 16 GB ECC RAM</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">160 GB Gen5 NVMe Storage</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">6 TB Bandwidth · Daily Snapshots</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Anycast Edge &amp; L7 DDoS Shield</span></li>
-                </ul>
-              </div>
-              <footer>
-                <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Deploy Pro</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- Business Plan -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-xl bg-dark-surface-container-low border border-dark-outline-variant">
-              <div class="flex flex-col gap-gutter-lg">
-                <header class="flex flex-col gap-gutter-xs">
-                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Business</h3>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">For mission-critical clusters, enterprise teams, and multi-region scale.</p>
-                </header>
-                <div class="flex items-baseline gap-2">
-                  <span class="price-val font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums" data-monthly="$89" data-annual="$71" data-design-text-token="display-md">$89</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">/ month</span>
-                </div>
-                <ul class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">8 Dedicated vCPU · 32 GB ECC RAM</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">400 GB Gen5 NVMe Storage</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">15 TB Bandwidth · Private VPC</span></li>
-                  <li class="flex items-center gap-2.5 text-dark-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">99.99% SLA · 24/7 Priority SRE</span></li>
-                </ul>
-              </div>
-              <footer>
-                <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-electric-purple transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Deploy Business</span>
-                </a>
-              </footer>
-            </article>
-          </div>
-
-          @if ($categories->isNotEmpty())
-          <div class="pt-gutter-xl border-t border-dark-outline-variant">
-            <div class="flex items-center justify-between mb-gutter-lg">
-              <h3 class="font-headline text-headline-md text-dark-on-surface">Store Catalog</h3>
-              <span class="font-label text-label-sm text-dark-primary">LIVE PRODUCTS</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-              @foreach ($categories as $category)
-              <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-dark-surface-container-low border border-dark-outline-variant hover:border-electric-purple transition-colors duration-state-change">
-                <div>
-                  <h4 class="font-headline text-title-md text-dark-on-surface mb-2">{{ $category->name }}</h4>
-                  @if ($category->description)
-                  <div class="font-body text-body-sm text-dark-on-surface-variant line-clamp-3">{!! $category->description !!}</div>
+                  @if ($product->description)
+                  <div class="font-body text-body-sm text-dark-on-surface-variant prose prose-invert max-w-none">{!! $product->description !!}</div>
                   @endif
+                </header>
+                <div class="flex items-baseline gap-2">
+                  <span class="price-val font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums" data-monthly="{{ $monthlyPrice }}" data-annual="{{ $annualPrice }}">{{ $monthlyPrice }}</span>
+                  <span class="price-unit font-body text-body-sm text-dark-on-surface-variant" data-monthly="{{ $monthlyUnit }}" data-annual="{{ $annualUnit }}">{{ $monthlyUnit }}</span>
                 </div>
-                <a href="{{ route('category.show', ['category' => $category->slug]) }}" class="inline-flex items-center gap-1 font-label text-label-lg text-dark-primary hover:text-dark-on-surface">
-                  <span>View Plans</span>
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
-                </a>
               </div>
-              @endforeach
-            </div>
+              <footer>
+                <a href="{{ $productUrl }}" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full {{ $isFeatured ? 'bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary' : 'bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-electric-purple' }} transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Deploy {{ $product->name }}</span>
+                </a>
+              </footer>
+            </article>
+            @endforeach
+          </div>
+          @else
+          <div class="p-gutter-xl rounded-xl bg-dark-surface-container-low border border-dark-outline-variant text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[32px] text-dark-primary" aria-hidden="true">inventory_2</span>
+            <h3 class="font-headline text-headline-md text-dark-on-surface">No Hosting Plans Published Yet</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-lg">
+              Create categories and products in the Paymenter admin panel under Administration → Products to display live plans here.
+            </p>
+            <a href="/admin/products" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg">Add Products in Admin</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+            </a>
           </div>
           @endif
         </div>
@@ -700,10 +657,11 @@
   {!! hook('pages.home') !!}
 
   <script>
-    (function () {
+    function initObsidraHome() {
       var menuBtn = document.getElementById('mobile-menu-btn');
       var mobileMenu = document.getElementById('mobile-menu');
-      if (menuBtn && mobileMenu) {
+      if (menuBtn && mobileMenu && !menuBtn.dataset.bound) {
+        menuBtn.dataset.bound = '1';
         menuBtn.addEventListener('click', function () {
           var isHidden = mobileMenu.hasAttribute('hidden');
           if (isHidden) {
@@ -771,6 +729,8 @@
       var s3V = document.getElementById('spec-3-val');
 
       btns.forEach(function (btn) {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
         btn.addEventListener('click', function () {
           var idx = parseInt(btn.getAttribute('data-pillar'), 10);
           var data = pillars[idx];
@@ -800,14 +760,17 @@
       var monthlyBtn = document.getElementById('bill-monthly');
       var annualBtn = document.getElementById('bill-annual');
       var priceEls = document.querySelectorAll('.price-val');
+      var unitEls = document.querySelectorAll('.price-unit');
 
-      if (monthlyBtn && annualBtn) {
+      if (monthlyBtn && annualBtn && !monthlyBtn.dataset.bound) {
+        monthlyBtn.dataset.bound = '1';
         monthlyBtn.addEventListener('click', function () {
           monthlyBtn.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface');
           monthlyBtn.classList.remove('text-dark-on-surface-variant');
           annualBtn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface');
           annualBtn.classList.add('text-dark-on-surface-variant');
           priceEls.forEach(function (el) { el.textContent = el.getAttribute('data-monthly'); });
+          unitEls.forEach(function (el) { el.textContent = el.getAttribute('data-monthly'); });
         });
         annualBtn.addEventListener('click', function () {
           annualBtn.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface');
@@ -815,13 +778,15 @@
           monthlyBtn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface');
           monthlyBtn.classList.add('text-dark-on-surface-variant');
           priceEls.forEach(function (el) { el.textContent = el.getAttribute('data-annual'); });
+          unitEls.forEach(function (el) { el.textContent = el.getAttribute('data-annual'); });
         });
       }
 
       var latBtn = document.getElementById('latency-btn');
       var latText = document.getElementById('latency-btn-text');
       var pings = document.querySelectorAll('.region-ping');
-      if (latBtn) {
+      if (latBtn && !latBtn.dataset.bound) {
+        latBtn.dataset.bound = '1';
         latBtn.addEventListener('click', function () {
           latText.textContent = 'Measuring...';
           setTimeout(function () {
@@ -835,6 +800,9 @@
           }, 350);
         });
       }
-    })();
+    }
+    document.addEventListener('DOMContentLoaded', initObsidraHome);
+    document.addEventListener('livewire:navigated', initObsidraHome);
+    initObsidraHome();
   </script>
 </div>
