@@ -1,217 +1,235 @@
 <x-filament-panels::page>
-    <div class="space-y-6">
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
         {{-- Tabs --}}
-        <div class="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700 pb-3">
+        <x-filament::tabs>
             @foreach (['overview' => 'API & Credentials', 'infrastructure' => 'Nodes, Nests & Allocations', 'services' => 'Provisioned Services', 'logs' => 'Logs & Failed Jobs'] as $tab => $label)
-                <button
-                    type="button"
+                <x-filament::tabs.item
+                    :active="$activeTab === $tab"
                     wire:click="$set('activeTab', '{{ $tab }}')"
-                    class="px-4 py-2 rounded-lg text-sm font-medium transition {{ $activeTab === $tab ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700' }}"
                 >
                     {{ $label }}
-                </button>
+                </x-filament::tabs.item>
             @endforeach
-        </div>
+        </x-filament::tabs>
 
         {{-- Tab 1: API & Credentials --}}
         @if ($activeTab === 'overview')
-            <div class="p-6 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-semibold">Pterodactyl Panel Connection</h3>
-                        <p class="text-sm text-gray-500">Application API credentials are stored encrypted and never exposed to customers.</p>
+            <x-filament::section>
+                <x-slot name="heading">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+                        <span>Pterodactyl Panel Connection</span>
+                        @if ($connectionStatus === 'connected')
+                            <x-filament::badge color="success">Connected</x-filament::badge>
+                        @elseif ($connectionStatus === 'failed')
+                            <x-filament::badge color="danger">Disconnected</x-filament::badge>
+                        @endif
                     </div>
-                    @if ($connectionStatus === 'connected')
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">Connected</span>
-                    @elseif ($connectionStatus === 'failed')
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300">Disconnected</span>
-                    @endif
-                </div>
+                </x-slot>
+                <x-slot name="description">
+                    Application API credentials are stored encrypted and never exposed to customers.
+                </x-slot>
 
                 @if ($connectionError)
-                    <div class="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
+                    <div style="margin-bottom: 1rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 0.875rem;">
                         {{ $connectionError }}
                     </div>
                 @endif
 
-                <form wire:submit="saveCredentials" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <form wire:submit="saveCredentials" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
                     <div>
-                        <label class="block text-sm font-medium mb-1">Server Integration Name</label>
-                        <input type="text" wire:model="serverName" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800" required>
+                        <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Server Integration Name</label>
+                        <x-filament::input.wrapper>
+                            <x-filament::input type="text" wire:model="serverName" required />
+                        </x-filament::input.wrapper>
                     </div>
+
                     <div>
-                        <label class="block text-sm font-medium mb-1">Pterodactyl Panel URL</label>
-                        <input type="url" wire:model="panelUrl" placeholder="https://panel.example.com" class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800" required>
+                        <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Pterodactyl Panel URL</label>
+                        <x-filament::input.wrapper>
+                            <x-filament::input type="url" wire:model="panelUrl" placeholder="https://panel.example.com" required />
+                        </x-filament::input.wrapper>
                     </div>
-                    <div class="md:col-span-2">
-                        <label class="block text-sm font-medium mb-1">Application API Key {{ $selectedServerId ? '(leave blank to keep existing key)' : '' }}</label>
-                        <input type="password" wire:model="apiKey" placeholder="ptla_..." class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800">
+
+                    <div style="grid-column: 1 / -1;">
+                        <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">
+                            Application API Key {{ $selectedServerId ? '(leave blank to keep existing key)' : '' }}
+                        </label>
+                        <x-filament::input.wrapper>
+                            <x-filament::input type="password" wire:model="apiKey" placeholder="ptla_..." />
+                        </x-filament::input.wrapper>
                     </div>
-                    <div class="md:col-span-2 flex gap-3">
+
+                    <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.25rem;">
                         <x-filament::button type="submit">Save &amp; Test Connection</x-filament::button>
                         <x-filament::button type="button" color="gray" wire:click="testConnection">Test Connection</x-filament::button>
                         <x-filament::button type="button" color="info" wire:click="$set('activeTab', 'infrastructure'); loadInfrastructure()">Explore Panel Resources</x-filament::button>
                     </div>
                 </form>
-            </div>
+            </x-filament::section>
         @endif
 
         {{-- Tab 2: Infrastructure Explorer --}}
         @if ($activeTab === 'infrastructure')
-            <div class="space-y-6">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-lg font-semibold">Live Pterodactyl Infrastructure</h3>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="font-size: 1.125rem; font-weight: 600;">Live Pterodactyl Infrastructure</h3>
                     <x-filament::button type="button" wire:click="loadInfrastructure">Refresh from Panel</x-filament::button>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {{-- Locations --}}
-                    <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
-                        <h4 class="font-semibold mb-3">Locations ({{ count($locations) }})</h4>
-                        <div class="space-y-2 text-sm">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <x-filament::section>
+                        <x-slot name="heading">Locations ({{ count($locations) }})</x-slot>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
                             @forelse ($locations as $loc)
-                                <div class="flex justify-between p-2 rounded bg-gray-50 dark:bg-gray-800">
+                                <div style="display: flex; justify-content: space-between; padding: 0.625rem 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
                                     <span><strong>#{{ $loc['attributes']['id'] }}</strong> {{ $loc['attributes']['short'] }}</span>
-                                    <span class="text-gray-500">{{ $loc['attributes']['long'] }}</span>
+                                    <span style="opacity: 0.7;">{{ $loc['attributes']['long'] }}</span>
                                 </div>
                             @empty
-                                <p class="text-gray-500">Click "Refresh from Panel" to load locations.</p>
+                                <p style="opacity: 0.6;">Click "Refresh from Panel" to load locations.</p>
                             @endforelse
                         </div>
-                    </div>
+                    </x-filament::section>
 
-                    {{-- Nodes --}}
-                    <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
-                        <h4 class="font-semibold mb-3">Nodes ({{ count($nodes) }})</h4>
-                        <div class="space-y-2 text-sm">
+                    <x-filament::section>
+                        <x-slot name="heading">Nodes ({{ count($nodes) }})</x-slot>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
                             @forelse ($nodes as $node)
                                 @php $na = $node['attributes']; @endphp
-                                <div class="flex items-center justify-between p-2 rounded bg-gray-50 dark:bg-gray-800">
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
                                     <div>
                                         <strong>#{{ $na['id'] }} {{ $na['name'] }}</strong>
-                                        <div class="text-xs text-gray-500">RAM: {{ $na['allocated_resources']['memory'] ?? 0 }}/{{ $na['memory'] }} MiB · Disk: {{ $na['allocated_resources']['disk'] ?? 0 }}/{{ $na['disk'] }} MiB</div>
+                                        <div style="font-size: 0.75rem; opacity: 0.7;">
+                                            RAM: {{ $na['allocated_resources']['memory'] ?? 0 }}/{{ $na['memory'] }} MiB · Disk: {{ $na['allocated_resources']['disk'] ?? 0 }}/{{ $na['disk'] }} MiB
+                                        </div>
                                     </div>
-                                    <button type="button" wire:click="loadAllocations({{ $na['id'] }})" class="text-xs text-primary-600 hover:underline">View Allocations</button>
+                                    <x-filament::button size="xs" color="gray" wire:click="loadAllocations({{ $na['id'] }})">Allocations</x-filament::button>
                                 </div>
                             @empty
-                                <p class="text-gray-500">Click "Refresh from Panel" to load nodes.</p>
+                                <p style="opacity: 0.6;">Click "Refresh from Panel" to load nodes.</p>
                             @endforelse
                         </div>
-                    </div>
+                    </x-filament::section>
                 </div>
 
-                {{-- Nests & Eggs --}}
-                <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 space-y-4">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h4 class="font-semibold mr-2">Nests &amp; Eggs:</h4>
+                <x-filament::section>
+                    <x-slot name="heading">Nests &amp; Eggs</x-slot>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
                         @foreach ($nests as $nest)
-                            <button type="button" wire:click="loadEggs({{ $nest['attributes']['id'] }})" class="px-3 py-1 rounded-full text-xs {{ $selectedNestId === $nest['attributes']['id'] ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800' }}">
+                            <x-filament::button
+                                size="xs"
+                                :color="$selectedNestId === $nest['attributes']['id'] ? 'primary' : 'gray'"
+                                wire:click="loadEggs({{ $nest['attributes']['id'] }})"
+                            >
                                 #{{ $nest['attributes']['id'] }} {{ $nest['attributes']['name'] }}
-                            </button>
+                            </x-filament::button>
                         @endforeach
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; font-size: 0.875rem;">
                         @foreach ($eggs as $egg)
                             @php
                                 $ea = $egg['attributes'];
                                 $vars = $ea['relationships']['variables']['data'] ?? [];
                             @endphp
-                            <div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800 space-y-1">
-                                <div class="font-semibold">#{{ $ea['id'] }} — {{ $ea['name'] }}</div>
-                                <div class="text-xs text-gray-500 truncate">Image: {{ $ea['docker_image'] }}</div>
+                            <div style="padding: 0.75rem; border-radius: 0.5rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                                <div style="font-weight: 600;">#{{ $ea['id'] }} — {{ $ea['name'] }}</div>
+                                <div style="font-size: 0.75rem; opacity: 0.65; word-break: break-all;">{{ $ea['docker_image'] }}</div>
                                 @if (count($vars) > 0)
-                                    <div class="text-xs text-gray-400">
+                                    <div style="font-size: 0.75rem; opacity: 0.75; margin-top: 0.35rem;">
                                         Vars: {{ implode(', ', array_map(fn($v) => $v['attributes']['env_variable'], $vars)) }}
                                     </div>
                                 @endif
                             </div>
                         @endforeach
                     </div>
-                </div>
+                </x-filament::section>
 
-                {{-- Node Allocations --}}
                 @if (count($allocations) > 0)
-                    <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
-                        <h4 class="font-semibold mb-3">Node #{{ $selectedNodeId }} Allocations ({{ count($allocations) }})</h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
+                    <x-filament::section>
+                        <x-slot name="heading">Node #{{ $selectedNodeId }} Allocations ({{ count($allocations) }})</x-slot>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; font-size: 0.75rem;">
                             @foreach (array_slice($allocations, 0, 60) as $alloc)
                                 @php $aa = $alloc['attributes']; @endphp
-                                <div class="p-2 rounded border {{ $aa['assigned'] ? 'border-red-400/40 bg-red-50/40 dark:bg-red-900/20' : 'border-green-400/40 bg-green-50/40 dark:bg-green-900/20' }}">
-                                    <div class="font-mono">{{ $aa['alias'] ?: $aa['ip'] }}:{{ $aa['port'] }}</div>
-                                    <div class="text-[11px] {{ $aa['assigned'] ? 'text-red-500' : 'text-green-500' }}">{{ $aa['assigned'] ? 'Assigned' : 'Available' }}</div>
+                                <div style="padding: 0.5rem 0.625rem; border-radius: 0.5rem; border: 1px solid {{ $aa['assigned'] ? 'rgba(239,68,68,0.4)' : 'rgba(34,197,94,0.4)' }}; background: {{ $aa['assigned'] ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)' }};">
+                                    <div style="font-family: monospace;">{{ $aa['alias'] ?: $aa['ip'] }}:{{ $aa['port'] }}</div>
+                                    <div style="color: {{ $aa['assigned'] ? '#f87171' : '#4ade80' }};">{{ $aa['assigned'] ? 'Assigned' : 'Available' }}</div>
                                 </div>
                             @endforeach
                         </div>
-                    </div>
+                    </x-filament::section>
                 @endif
             </div>
         @endif
 
         {{-- Tab 3: Provisioned Services --}}
         @if ($activeTab === 'services')
-            <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 overflow-x-auto">
-                <table class="w-full text-sm text-left">
-                    <thead>
-                        <tr class="border-b border-gray-200 dark:border-gray-800 text-gray-500">
-                            <th class="py-2 pr-4">Service</th>
-                            <th class="py-2 pr-4">Customer</th>
-                            <th class="py-2 pr-4">Product</th>
-                            <th class="py-2 pr-4">Status</th>
-                            <th class="py-2 pr-4">Pterodactyl ID</th>
-                            <th class="py-2">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
-                        @forelse ($this->pterodactylServices as $svc)
-                            @php
-                                $pteroId = $svc->properties->where('key', 'pterodactyl_server_id')->first()?->value;
-                                $pteroIdent = $svc->properties->where('key', 'pterodactyl_server_identifier')->first()?->value;
-                            @endphp
-                            <tr>
-                                <td class="py-3 pr-4 font-medium">#{{ $svc->id }}</td>
-                                <td class="py-3 pr-4">{{ $svc->user?->email }}</td>
-                                <td class="py-3 pr-4">{{ $svc->product?->name }}</td>
-                                <td class="py-3 pr-4">{{ ucfirst($svc->status) }}</td>
-                                <td class="py-3 pr-4 font-mono text-xs">{{ $pteroId ? "#{$pteroId} ({$pteroIdent})" : 'Not provisioned' }}</td>
-                                <td class="py-3 flex flex-wrap gap-2">
-                                    <button type="button" wire:click="provisionService({{ $svc->id }})" class="px-2.5 py-1 rounded bg-primary-600 text-white text-xs">Provision / Retry</button>
-                                    <button type="button" wire:click="suspendService({{ $svc->id }})" class="px-2.5 py-1 rounded bg-amber-600 text-white text-xs">Suspend</button>
-                                    <button type="button" wire:click="unsuspendService({{ $svc->id }})" class="px-2.5 py-1 rounded bg-green-600 text-white text-xs">Unsuspend</button>
-                                    <button type="button" wire:click="terminateService({{ $svc->id }})" wire:confirm="Terminate this Pterodactyl server?" class="px-2.5 py-1 rounded bg-red-600 text-white text-xs">Terminate</button>
-                                </td>
+            <x-filament::section>
+                <x-slot name="heading">Provisioned Services</x-slot>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; font-size: 0.875rem; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); opacity: 0.7;">
+                                <th style="padding: 0.625rem 0.75rem;">Service</th>
+                                <th style="padding: 0.625rem 0.75rem;">Customer</th>
+                                <th style="padding: 0.625rem 0.75rem;">Product</th>
+                                <th style="padding: 0.625rem 0.75rem;">Status</th>
+                                <th style="padding: 0.625rem 0.75rem;">Pterodactyl ID</th>
+                                <th style="padding: 0.625rem 0.75rem;">Actions</th>
                             </tr>
-                        @empty
-                            <tr><td colspan="6" class="py-4 text-gray-500">No Pterodactyl services found yet.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            @forelse ($this->pterodactylServices as $svc)
+                                @php
+                                    $pteroId = $svc->properties->where('key', 'pterodactyl_server_id')->first()?->value;
+                                    $pteroIdent = $svc->properties->where('key', 'pterodactyl_server_identifier')->first()?->value;
+                                @endphp
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 0.75rem; font-weight: 600;">#{{ $svc->id }}</td>
+                                    <td style="padding: 0.75rem;">{{ $svc->user?->email }}</td>
+                                    <td style="padding: 0.75rem;">{{ $svc->product?->name }}</td>
+                                    <td style="padding: 0.75rem;">{{ ucfirst($svc->status) }}</td>
+                                    <td style="padding: 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ $pteroId ? "#{$pteroId} ({$pteroIdent})" : 'Not provisioned' }}</td>
+                                    <td style="padding: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                                        <x-filament::button size="xs" wire:click="provisionService({{ $svc->id }})">Provision / Retry</x-filament::button>
+                                        <x-filament::button size="xs" color="warning" wire:click="suspendService({{ $svc->id }})">Suspend</x-filament::button>
+                                        <x-filament::button size="xs" color="success" wire:click="unsuspendService({{ $svc->id }})">Unsuspend</x-filament::button>
+                                        <x-filament::button size="xs" color="danger" wire:click="terminateService({{ $svc->id }})" wire:confirm="Terminate this Pterodactyl server?">Terminate</x-filament::button>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="6" style="padding: 1rem; opacity: 0.6;">No Pterodactyl services found yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </x-filament::section>
         @endif
 
         {{-- Tab 4: Logs & Failed Jobs --}}
         @if ($activeTab === 'logs')
-            <div class="space-y-6">
-                <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
-                    <h4 class="font-semibold mb-3">Failed Provisioning Jobs ({{ $this->failedJobs->count() }})</h4>
-                    <div class="space-y-2 text-xs">
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <x-filament::section>
+                    <x-slot name="heading">Failed Provisioning Jobs ({{ $this->failedJobs->count() }})</x-slot>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.75rem;">
                         @forelse ($this->failedJobs as $job)
-                            <div class="flex items-center justify-between p-3 rounded bg-red-50/40 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-                                <div class="min-w-0 pr-4">
-                                    <div class="font-mono font-semibold">{{ $job->uuid }} · {{ $job->failed_at }}</div>
-                                    <div class="text-red-600 dark:text-red-300 truncate">{{ Str::limit($job->exception, 180) }}</div>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem; border-radius: 0.5rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);">
+                                <div style="min-width: 0;">
+                                    <div style="font-family: monospace; font-weight: 600;">{{ $job->uuid }} · {{ $job->failed_at }}</div>
+                                    <div style="color: #fca5a5; word-break: break-word;">{{ Str::limit($job->exception, 180) }}</div>
                                 </div>
-                                <button type="button" wire:click="retryFailedJob('{{ $job->uuid }}')" class="px-3 py-1.5 rounded bg-primary-600 text-white shrink-0">Retry</button>
+                                <x-filament::button size="xs" wire:click="retryFailedJob('{{ $job->uuid }}')">Retry</x-filament::button>
                             </div>
                         @empty
-                            <p class="text-gray-500">No failed jobs.</p>
+                            <p style="opacity: 0.6;">No failed jobs.</p>
                         @endforelse
                     </div>
-                </div>
+                </x-filament::section>
 
-                <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
-                    <h4 class="font-semibold mb-3">Recent Pterodactyl Logs</h4>
-                    <pre class="text-xs font-mono bg-gray-950 text-gray-200 p-4 rounded-lg overflow-x-auto max-h-80">{{ implode("\n", $this->recentLogs) ?: 'No Pterodactyl log entries yet.' }}</pre>
-                </div>
+                <x-filament::section>
+                    <x-slot name="heading">Recent Pterodactyl Logs</x-slot>
+                    <pre style="font-size: 0.75rem; font-family: monospace; background: #090a0f; color: #e5e7eb; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; max-height: 20rem;">{{ implode("\n", $this->recentLogs) ?: 'No Pterodactyl log entries yet.' }}</pre>
+                </x-filament::section>
             </div>
         @endif
     </div>

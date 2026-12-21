@@ -1,94 +1,100 @@
 <x-filament-panels::page>
-    <div class="space-y-6">
-        <div class="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700 pb-3">
-            <button type="button" wire:click="$set('activeTab', 'transactions')" class="px-4 py-2 rounded-lg text-sm font-medium {{ $activeTab === 'transactions' ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' }}">
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <x-filament::tabs>
+            <x-filament::tabs.item :active="$activeTab === 'transactions'" wire:click="$set('activeTab', 'transactions')">
                 Transactions ({{ $this->orders->count() }})
-            </button>
-            <button type="button" wire:click="$set('activeTab', 'webhooks')" class="px-4 py-2 rounded-lg text-sm font-medium {{ $activeTab === 'webhooks' ? 'bg-primary-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' }}">
+            </x-filament::tabs.item>
+            <x-filament::tabs.item :active="$activeTab === 'webhooks'" wire:click="$set('activeTab', 'webhooks')">
                 Webhook Events ({{ $this->webhookEvents->count() }})
-            </button>
-        </div>
+            </x-filament::tabs.item>
+        </x-filament::tabs>
 
         @if ($activeTab === 'transactions')
-            <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 overflow-x-auto">
-                <table class="w-full text-sm text-left">
-                    <thead>
-                        <tr class="border-b border-gray-200 dark:border-gray-800 text-gray-500">
-                            <th class="py-2 pr-4">Payment ID</th>
-                            <th class="py-2 pr-4">Razorpay Order ID</th>
-                            <th class="py-2 pr-4">Customer</th>
-                            <th class="py-2 pr-4">Invoice</th>
-                            <th class="py-2 pr-4">Amount</th>
-                            <th class="py-2 pr-4">Method</th>
-                            <th class="py-2 pr-4">Status</th>
-                            <th class="py-2 pr-4">Refund</th>
-                            <th class="py-2 pr-4">Date</th>
-                            <th class="py-2">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
-                        @forelse ($this->orders as $ord)
-                            <tr>
-                                <td class="py-3 pr-4 font-mono text-xs">{{ $ord->razorpay_payment_id ?: '—' }}</td>
-                                <td class="py-3 pr-4 font-mono text-xs">{{ $ord->razorpay_order_id }}</td>
-                                <td class="py-3 pr-4">{{ $ord->user?->email }}</td>
-                                <td class="py-3 pr-4">
-                                    @if ($ord->invoice)
-                                        <a href="{{ \App\Admin\Resources\InvoiceResource::getUrl('edit', ['record' => $ord->invoice]) }}" class="text-primary-600 hover:underline">#{{ $ord->invoice->number ?: $ord->invoice->id }}</a>
-                                    @endif
-                                </td>
-                                <td class="py-3 pr-4 tabular-nums">{{ number_format($ord->amount / 100, 2) }} {{ $ord->currency }}</td>
-                                <td class="py-3 pr-4 uppercase text-xs">{{ $ord->method ?: '—' }}</td>
-                                <td class="py-3 pr-4">
-                                    <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $ord->status === 'paid' ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300' : ($ord->status === 'failed' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300' : 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300') }}">
-                                        {{ ucfirst(str_replace('_', ' ', $ord->status)) }}
-                                    </span>
-                                </td>
-                                <td class="py-3 pr-4 text-xs">{{ $ord->refund_status ?: 'None' }}</td>
-                                <td class="py-3 pr-4 text-xs text-gray-500">{{ ($ord->paid_at ?? $ord->created_at)->format('Y-m-d H:i') }}</td>
-                                <td class="py-3">
-                                    @if ($ord->status === 'paid' && $ord->razorpay_payment_id)
-                                        <button type="button" wire:click="refundOrder({{ $ord->id }})" wire:confirm="Initiate full Razorpay refund for {{ $ord->razorpay_payment_id }}?" class="px-2.5 py-1 rounded bg-red-600 text-white text-xs">
-                                            Refund
-                                        </button>
-                                    @endif
-                                </td>
+            <x-filament::section>
+                <x-slot name="heading">Razorpay Transactions</x-slot>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; font-size: 0.875rem; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); opacity: 0.7;">
+                                <th style="padding: 0.625rem 0.75rem;">Payment ID</th>
+                                <th style="padding: 0.625rem 0.75rem;">Razorpay Order ID</th>
+                                <th style="padding: 0.625rem 0.75rem;">Customer</th>
+                                <th style="padding: 0.625rem 0.75rem;">Invoice</th>
+                                <th style="padding: 0.625rem 0.75rem;">Amount</th>
+                                <th style="padding: 0.625rem 0.75rem;">Method</th>
+                                <th style="padding: 0.625rem 0.75rem;">Status</th>
+                                <th style="padding: 0.625rem 0.75rem;">Refund</th>
+                                <th style="padding: 0.625rem 0.75rem;">Date</th>
+                                <th style="padding: 0.625rem 0.75rem;">Actions</th>
                             </tr>
-                        @empty
-                            <tr><td colspan="10" class="py-4 text-gray-500">No Razorpay transactions yet.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            @forelse ($this->orders as $ord)
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ $ord->razorpay_payment_id ?: '—' }}</td>
+                                    <td style="padding: 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ $ord->razorpay_order_id }}</td>
+                                    <td style="padding: 0.75rem;">{{ $ord->user?->email }}</td>
+                                    <td style="padding: 0.75rem;">
+                                        @if ($ord->invoice)
+                                            <a href="{{ \App\Admin\Resources\InvoiceResource::getUrl('edit', ['record' => $ord->invoice]) }}" style="color: #818cf8; text-decoration: underline;">#{{ $ord->invoice->number ?: $ord->invoice->id }}</a>
+                                        @endif
+                                    </td>
+                                    <td style="padding: 0.75rem; font-variant-numeric: tabular-nums;">{{ number_format($ord->amount / 100, 2) }} {{ $ord->currency }}</td>
+                                    <td style="padding: 0.75rem; text-transform: uppercase; font-size: 0.75rem;">{{ $ord->method ?: '—' }}</td>
+                                    <td style="padding: 0.75rem;">
+                                        <x-filament::badge :color="$ord->status === 'paid' ? 'success' : ($ord->status === 'failed' ? 'danger' : 'gray')">
+                                            {{ ucfirst(str_replace('_', ' ', $ord->status)) }}
+                                        </x-filament::badge>
+                                    </td>
+                                    <td style="padding: 0.75rem; font-size: 0.75rem;">{{ $ord->refund_status ?: 'None' }}</td>
+                                    <td style="padding: 0.75rem; font-size: 0.75rem; opacity: 0.7;">{{ ($ord->paid_at ?? $ord->created_at)->format('Y-m-d H:i') }}</td>
+                                    <td style="padding: 0.75rem;">
+                                        @if ($ord->status === 'paid' && $ord->razorpay_payment_id)
+                                            <x-filament::button size="xs" color="danger" wire:click="refundOrder({{ $ord->id }})" wire:confirm="Initiate full Razorpay refund for {{ $ord->razorpay_payment_id }}?">
+                                                Refund
+                                            </x-filament::button>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="10" style="padding: 1rem; opacity: 0.6;">No Razorpay transactions yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </x-filament::section>
         @else
-            <div class="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 overflow-x-auto">
-                <table class="w-full text-sm text-left">
-                    <thead>
-                        <tr class="border-b border-gray-200 dark:border-gray-800 text-gray-500">
-                            <th class="py-2 pr-4">Event ID</th>
-                            <th class="py-2 pr-4">Event Type</th>
-                            <th class="py-2 pr-4">Order ID</th>
-                            <th class="py-2 pr-4">Payment ID</th>
-                            <th class="py-2 pr-4">Status</th>
-                            <th class="py-2">Processed At</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
-                        @forelse ($this->webhookEvents as $ev)
-                            <tr>
-                                <td class="py-2 pr-4 font-mono text-xs">{{ Str::limit($ev->event_id, 24) }}</td>
-                                <td class="py-2 pr-4 font-mono text-xs">{{ $ev->event_type }}</td>
-                                <td class="py-2 pr-4 font-mono text-xs">{{ $ev->razorpay_order_id ?: '—' }}</td>
-                                <td class="py-2 pr-4 font-mono text-xs">{{ $ev->razorpay_payment_id ?: '—' }}</td>
-                                <td class="py-2 pr-4 text-xs">{{ $ev->status }}</td>
-                                <td class="py-2 text-xs text-gray-500">{{ $ev->processed_at?->format('Y-m-d H:i:s') ?: '—' }}</td>
+            <x-filament::section>
+                <x-slot name="heading">Webhook Events</x-slot>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; font-size: 0.875rem; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); opacity: 0.7;">
+                                <th style="padding: 0.625rem 0.75rem;">Event ID</th>
+                                <th style="padding: 0.625rem 0.75rem;">Event Type</th>
+                                <th style="padding: 0.625rem 0.75rem;">Order ID</th>
+                                <th style="padding: 0.625rem 0.75rem;">Payment ID</th>
+                                <th style="padding: 0.625rem 0.75rem;">Status</th>
+                                <th style="padding: 0.625rem 0.75rem;">Processed At</th>
                             </tr>
-                        @empty
-                            <tr><td colspan="6" class="py-4 text-gray-500">No webhook events recorded yet.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            @forelse ($this->webhookEvents as $ev)
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 0.625rem 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ Str::limit($ev->event_id, 24) }}</td>
+                                    <td style="padding: 0.625rem 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ $ev->event_type }}</td>
+                                    <td style="padding: 0.625rem 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ $ev->razorpay_order_id ?: '—' }}</td>
+                                    <td style="padding: 0.625rem 0.75rem; font-family: monospace; font-size: 0.75rem;">{{ $ev->razorpay_payment_id ?: '—' }}</td>
+                                    <td style="padding: 0.625rem 0.75rem; font-size: 0.75rem;">{{ $ev->status }}</td>
+                                    <td style="padding: 0.625rem 0.75rem; font-size: 0.75rem; opacity: 0.7;">{{ $ev->processed_at?->format('Y-m-d H:i:s') ?: '—' }}</td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="6" style="padding: 1rem; opacity: 0.6;">No webhook events recorded yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </x-filament::section>
         @endif
     </div>
 </x-filament-panels::page>
