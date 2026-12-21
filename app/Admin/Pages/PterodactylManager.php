@@ -87,10 +87,10 @@ class PterodactylManager extends Page
 
         $server = $this->selectedServerId
             ? Server::find($this->selectedServerId)
-            : Server::create(['name' => $this->serverName, 'extension' => 'Pterodactyl']);
+            : Server::create(['name' => $this->serverName, 'extension' => 'Pterodactyl', 'type' => 'server', 'enabled' => true]);
 
         if (!$server) {
-            $server = Server::create(['name' => $this->serverName, 'extension' => 'Pterodactyl']);
+            $server = Server::create(['name' => $this->serverName, 'extension' => 'Pterodactyl', 'type' => 'server', 'enabled' => true]);
         }
 
         $server->update(['name' => $this->serverName]);
