@@ -18,11 +18,7 @@
         <!-- Center Links -->
         <ul class="hidden lg:flex items-center gap-gutter-lg">
           <li><a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Home</a></li>
-          <li><a href="#services" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Hosting</a></li>
-          <li><a href="#services" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Domains</a></li>
-          <li><a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Pricing</a></li>
-          <li><a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">About</a></li>
-          <li><a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Contact</a></li>
+          <li><a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Plans</a></li>
         </ul>
 
         <!-- Right Actions -->
@@ -54,11 +50,7 @@
       <div id="mobile-menu" hidden class="lg:hidden max-w-7xl mx-auto mt-gutter-sm p-gutter-lg rounded-xl bg-dark-surface-container-low border border-dark-outline-variant">
         <ul class="flex flex-col gap-gutter-md mb-gutter-lg">
           <li><a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface block">Home</a></li>
-          <li><a href="#services" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant block">Hosting</a></li>
-          <li><a href="#services" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant block">Domains</a></li>
-          <li><a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant block">Pricing</a></li>
-          <li><a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant block">About</a></li>
-          <li><a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant block">Contact</a></li>
+          <li><a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant block">Plans</a></li>
         </ul>
         <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
           @auth
@@ -85,7 +77,7 @@
       <section id="home" class="relative pt-section-md pb-section-sm px-page-margin hero-radial overflow-hidden">
         <div class="max-w-5xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
           <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface">
-            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="w-2 h-2 rounded-full bg-success status-dot-pulse" aria-hidden="true"></span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">14 Global Regions · 99.99% Uptime SLA</span>
           </span>
 
@@ -98,14 +90,14 @@
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
-            <a href="#pricing" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple">
+            <a href="#pricing" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="obsidra-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Hosting</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+              <span class="obsidra-arrow material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
             </a>
 
-            <a href="#pricing" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline hover:border-electric-purple hover:bg-dark-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple">
+            <a href="#pricing" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="obsidra-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline hover:border-electric-purple hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple">
               <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Plans</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+              <span class="obsidra-arrow material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
             </a>
           </div>
         </div>
@@ -133,8 +125,97 @@
         </div>
       </section>
 
-      <!-- 2. Brand Introduction -->
-      <section id="about" class="py-section-lg px-page-margin border-t border-dark-outline-variant">
+      <!-- 2. Dynamic Plans (Directly Below Hero) -->
+      <section id="pricing" class="reveal-up py-section-lg px-page-margin border-t border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-section-md">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="max-w-xl">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary mb-gutter-sm">TRANSPARENT PRICING</p>
+              <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
+                Predictable plans that scale with you.
+              </h2>
+            </div>
+
+            <!-- Billing Toggle -->
+            <div class="inline-flex items-center p-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant self-start md:self-auto">
+              <button id="bill-monthly" type="button" class="obsidra-btn px-4 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Monthly</span>
+              </button>
+              <button id="bill-annual" type="button" class="obsidra-btn px-4 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Annual (-20%)</span>
+              </button>
+            </div>
+          </div>
+
+          @php
+            $dynamicProducts = $categories->flatMap(function ($category) {
+                return $category->products->where('hidden', false)->map(function ($product) use ($category) {
+                    $product->setRelation('category', $category);
+                    return $product;
+                });
+            });
+          @endphp
+
+          @if ($dynamicProducts->isNotEmpty())
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach ($dynamicProducts as $idx => $product)
+            @php
+              $monthlyPlan = $product->plans->firstWhere('billing_unit', 'month') ?? $product->plans->first();
+              $annualPlan = $product->plans->firstWhere('billing_unit', 'year') ?? $monthlyPlan;
+              $monthlyPrice = $monthlyPlan ? (string) $monthlyPlan->price() : (string) $product->price();
+              $annualPrice = $annualPlan ? (string) $annualPlan->price() : $monthlyPrice;
+              $monthlyUnit = $monthlyPlan && $monthlyPlan->type === 'recurring' ? '/ ' . $monthlyPlan->billing_unit : ($monthlyPlan && $monthlyPlan->type === 'free' ? 'Free' : 'One-time');
+              $annualUnit = $annualPlan && $annualPlan->type === 'recurring' ? '/ ' . $annualPlan->billing_unit : $monthlyUnit;
+              $isFeatured = $idx === 1;
+              $productUrl = theme('direct_checkout', false)
+                  ? route('products.checkout', ['category' => $product->category->slug, 'product' => $product->slug])
+                  : route('products.show', ['category' => $product->category->slug, 'product' => $product->slug]);
+            @endphp
+            <article class="obsidra-card h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-xl {{ $isFeatured ? 'bg-dark-surface-container border border-electric-purple' : 'bg-dark-surface-container-low border border-dark-outline-variant hover:border-electric-purple/60' }}">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-headline text-headline-md text-dark-on-surface">{{ $product->name }}</h3>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant">
+                      <span class="font-label text-label-sm">{{ $product->category->name }}</span>
+                    </span>
+                  </div>
+                  @if ($product->description)
+                  <div class="font-body text-body-sm text-dark-on-surface-variant prose prose-invert max-w-none">{!! $product->description !!}</div>
+                  @endif
+                </header>
+                <div class="flex items-baseline gap-2">
+                  <span class="price-val font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums" data-monthly="{{ $monthlyPrice }}" data-annual="{{ $annualPrice }}">{{ $monthlyPrice }}</span>
+                  <span class="price-unit font-body text-body-sm text-dark-on-surface-variant" data-monthly="{{ $monthlyUnit }}" data-annual="{{ $annualUnit }}">{{ $monthlyUnit }}</span>
+                </div>
+              </div>
+              <footer>
+                <a href="{{ $productUrl }}" class="obsidra-btn group w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-full {{ $isFeatured ? 'bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary' : 'bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-electric-purple' }}">
+                  <span class="font-label text-label-lg">Deploy {{ $product->name }}</span>
+                  <span class="obsidra-arrow material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+            @endforeach
+          </div>
+          @else
+          <div class="obsidra-card p-gutter-xl rounded-xl bg-dark-surface-container-low border border-dark-outline-variant text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[32px] text-dark-primary" aria-hidden="true">inventory_2</span>
+            <h3 class="font-headline text-headline-md text-dark-on-surface">No Hosting Plans Published Yet</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-lg">
+              Create categories and products in the Paymenter admin panel under Administration → Products to display live plans here.
+            </p>
+            <a href="/admin/products" class="obsidra-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary">
+              <span class="font-label text-label-lg">Add Products in Admin</span>
+              <span class="obsidra-arrow material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+          @endif
+        </div>
+      </section>
+
+      <!-- 3. Brand Introduction -->
+      <section id="about" class="reveal-up py-section-lg px-page-margin border-t border-dark-outline-variant">
         <div class="max-w-7xl mx-auto flex flex-col gap-section-md">
           <!-- 4-Column Capability Strip -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
@@ -183,8 +264,8 @@
         </div>
       </section>
 
-      <!-- 3. Hosting Services -->
-      <section id="services" class="py-section-lg px-page-margin border-t border-dark-outline-variant">
+      <!-- 4. Hosting Services -->
+      <section id="services" class="reveal-up py-section-lg px-page-margin border-t border-dark-outline-variant">
         <div class="max-w-7xl mx-auto flex flex-col gap-section-md">
           <div class="max-w-2xl">
             <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary mb-gutter-sm">HOSTING SERVICES</p>
@@ -316,8 +397,8 @@
         </div>
       </section>
 
-      <!-- 4. Why OBSIDRA (Interactive Pillar Selector) -->
-      <section class="py-section-lg px-page-margin border-t border-dark-outline-variant">
+      <!-- 5. Why OBSIDRA (Interactive Pillar Selector) -->
+      <section class="reveal-up py-section-lg px-page-margin border-t border-dark-outline-variant">
         <div class="max-w-7xl mx-auto flex flex-col gap-section-md">
           <div class="max-w-2xl">
             <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary mb-gutter-sm">WHY OBSIDRA</p>
@@ -405,8 +486,8 @@
         </div>
       </section>
 
-      <!-- 5. Infrastructure Showcase -->
-      <section class="py-section-lg px-page-margin border-t border-dark-outline-variant">
+      <!-- 6. Infrastructure Showcase -->
+      <section class="reveal-up py-section-lg px-page-margin border-t border-dark-outline-variant">
         <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
             <div class="max-w-2xl">
@@ -475,96 +556,8 @@
         </div>
       </section>
 
-      <!-- 6. Pricing -->
-      <section id="pricing" class="py-section-lg px-page-margin border-t border-dark-outline-variant">
-        <div class="max-w-7xl mx-auto flex flex-col gap-section-md">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
-            <div class="max-w-xl">
-              <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary mb-gutter-sm">TRANSPARENT PRICING</p>
-              <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
-                Predictable plans that scale with you.
-              </h2>
-            </div>
-
-            <!-- Billing Toggle -->
-            <div class="inline-flex items-center p-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant self-start md:self-auto">
-              <button id="bill-monthly" type="button" class="px-4 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface transition-colors duration-state-change">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg">Monthly</span>
-              </button>
-              <button id="bill-annual" type="button" class="px-4 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg">Annual (-20%)</span>
-              </button>
-            </div>
-          </div>
-
-          @php
-            $dynamicProducts = $categories->flatMap(function ($category) {
-                return $category->products->where('hidden', false)->map(function ($product) use ($category) {
-                    $product->setRelation('category', $category);
-                    return $product;
-                });
-            });
-          @endphp
-
-          @if ($dynamicProducts->isNotEmpty())
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            @foreach ($dynamicProducts as $idx => $product)
-            @php
-              $monthlyPlan = $product->plans->firstWhere('billing_unit', 'month') ?? $product->plans->first();
-              $annualPlan = $product->plans->firstWhere('billing_unit', 'year') ?? $monthlyPlan;
-              $monthlyPrice = $monthlyPlan ? (string) $monthlyPlan->price() : (string) $product->price();
-              $annualPrice = $annualPlan ? (string) $annualPlan->price() : $monthlyPrice;
-              $monthlyUnit = $monthlyPlan && $monthlyPlan->type === 'recurring' ? '/ ' . $monthlyPlan->billing_unit : ($monthlyPlan && $monthlyPlan->type === 'free' ? 'Free' : 'One-time');
-              $annualUnit = $annualPlan && $annualPlan->type === 'recurring' ? '/ ' . $annualPlan->billing_unit : $monthlyUnit;
-              $isFeatured = $idx === 1;
-              $productUrl = theme('direct_checkout', false)
-                  ? route('products.checkout', ['category' => $product->category->slug, 'product' => $product->slug])
-                  : route('products.show', ['category' => $product->category->slug, 'product' => $product->slug]);
-            @endphp
-            <article class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-xl {{ $isFeatured ? 'bg-dark-surface-container border border-electric-purple' : 'bg-dark-surface-container-low border border-dark-outline-variant' }}">
-              <div class="flex flex-col gap-gutter-lg">
-                <header class="flex flex-col gap-gutter-xs">
-                  <div class="flex items-center justify-between gap-2">
-                    <h3 class="font-headline text-headline-md text-dark-on-surface">{{ $product->name }}</h3>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant">
-                      <span class="font-label text-label-sm">{{ $product->category->name }}</span>
-                    </span>
-                  </div>
-                  @if ($product->description)
-                  <div class="font-body text-body-sm text-dark-on-surface-variant prose prose-invert max-w-none">{!! $product->description !!}</div>
-                  @endif
-                </header>
-                <div class="flex items-baseline gap-2">
-                  <span class="price-val font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums" data-monthly="{{ $monthlyPrice }}" data-annual="{{ $annualPrice }}">{{ $monthlyPrice }}</span>
-                  <span class="price-unit font-body text-body-sm text-dark-on-surface-variant" data-monthly="{{ $monthlyUnit }}" data-annual="{{ $annualUnit }}">{{ $monthlyUnit }}</span>
-                </div>
-              </div>
-              <footer>
-                <a href="{{ $productUrl }}" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full {{ $isFeatured ? 'bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary' : 'bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-electric-purple' }} transition-colors duration-state-change">
-                  <span class="font-label text-label-lg">Deploy {{ $product->name }}</span>
-                </a>
-              </footer>
-            </article>
-            @endforeach
-          </div>
-          @else
-          <div class="p-gutter-xl rounded-xl bg-dark-surface-container-low border border-dark-outline-variant text-center flex flex-col items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-[32px] text-dark-primary" aria-hidden="true">inventory_2</span>
-            <h3 class="font-headline text-headline-md text-dark-on-surface">No Hosting Plans Published Yet</h3>
-            <p class="font-body text-body-md text-dark-on-surface-variant max-w-lg">
-              Create categories and products in the Paymenter admin panel under Administration → Products to display live plans here.
-            </p>
-            <a href="/admin/products" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:bg-dark-primary transition-colors duration-state-change">
-              <span class="font-label text-label-lg">Add Products in Admin</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
-            </a>
-          </div>
-          @endif
-        </div>
-      </section>
-
       <!-- 7. Final CTA -->
-      <section id="contact" class="py-section-lg px-page-margin border-t border-dark-outline-variant">
+      <section id="contact" class="reveal-up py-section-lg px-page-margin border-t border-dark-outline-variant">
         <div class="max-w-5xl mx-auto p-gutter-xl md:p-section-md rounded-xl border border-dark-outline-variant cta-radial text-center flex flex-col items-center gap-gutter-lg">
           <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">READY TO DEPLOY</p>
           <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface text-balance max-w-2xl">
@@ -799,6 +792,22 @@
             latText.textContent = 'Latency Updated';
           }, 350);
         });
+      }
+
+      // Scroll-reveal animations
+      var reveals = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
       }
     }
     document.addEventListener('DOMContentLoaded', initObsidraHome);

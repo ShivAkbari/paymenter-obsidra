@@ -156,6 +156,59 @@
     background: radial-gradient(75% 85% at 50% 100%, rgba(124, 58, 237, 0.18) 0%, rgba(37, 0, 90, 0.12) 45%, rgba(14, 16, 23, 0.95) 100%);
 }
 
+/* Smooth Scroll & Micro-interactions */
+html {
+    scroll-behavior: smooth;
+}
+.reveal-up {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+.reveal-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.obsidra-card {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 280ms ease, background-color 220ms ease;
+}
+.obsidra-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px -14px rgba(124, 58, 237, 0.28);
+}
+.obsidra-btn {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+}
+.obsidra-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -6px rgba(124, 58, 237, 0.35);
+}
+.obsidra-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+.obsidra-arrow {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.obsidra-btn:hover .obsidra-arrow,
+.group:hover .obsidra-arrow {
+    transform: translate(2px, -2px);
+}
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+.status-dot-pulse {
+    animation: pulse-glow 2.4s ease-in-out infinite;
+}
+.pillar-panel-swap {
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pillar-panel-swap.is-swapping {
+    opacity: 0.35;
+    transform: translateY(4px);
+}
+
 @theme inline {
     /* Branding Colors */
     --color-primary: hsl(var(--color-primary));
